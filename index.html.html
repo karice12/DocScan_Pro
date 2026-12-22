@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>DocScan Pro — Scanner de Documentos</title>
-
-    <!-- Meta tags PWA -->
+    <title>DocScan Pro - Scanner de Documentos</title>
+    <meta name="description" content="Scanner de documentos rápido com recorte pela moldura, exportação em PDF e compartilhamento direto no WhatsApp.">
     <meta name="theme-color" content="#0B0F19">
-    <meta name="description" content="Scanner de documentos rápido, seguro e 100% offline no navegador com exportação para PDF.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="DocScan Pro">
     <meta name="mobile-web-app-capable" content="yes">
 
-    <!-- Ícone SVG inline para Apple Touch Icon e Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0F19'/%3E%3Cpath d='M48 64V48h24M120 48h24v16M48 128v16h24M120 144h24v-16' stroke='%2300FF88' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='64' y='64' width='64' height='64' rx='6' fill='%23111827' stroke='%2300FF88' stroke-width='6'/%3E%3Cline x1='52' y1='96' x2='140' y2='96' stroke='%2300FF88' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0F19'/%3E%3Cpath d='M48 64V48h24M120 48h24v16M48 128v16h24M120 144h24v-16' stroke='%2300FF88' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='64' y='64' width='64' height='64' rx='6' fill='%23111827' stroke='%2300FF88' stroke-width='6'/%3E%3Cline x1='52' y1='96' x2='140' y2='96' stroke='%2300FF88' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <!-- Ícone SVG inline para Apple Touch e Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0F19'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%2300FF88' stroke-width='10' stroke-dasharray='26 16'/%3E%3Crect x='58' y='54' width='76' height='84' rx='8' fill='%231E293B' stroke='%23FFFFFF' stroke-width='6'/%3E%3Cline x1='46' y1='96' x2='146' y2='96' stroke='%2300FF88' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0F19'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%2300FF88' stroke-width='10' stroke-dasharray='26 16'/%3E%3Crect x='58' y='54' width='76' height='84' rx='8' fill='%231E293B' stroke='%23FFFFFF' stroke-width='6'/%3E%3Cline x1='46' y1='96' x2='146' y2='96' stroke='%2300FF88' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Manifest PWA embutido (single-file) -->
+    <link rel="manifest" id="pwa-manifest">
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,40 +30,51 @@
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
                     colors: {
                         bgMain: '#0B0F19',
                         bgCard: '#111827',
+                        bgSurface: '#1E293B',
                         neon: '#00FF88',
-                        neonHover: '#10B981',
-                        accentOrange: '#FF6B00',
-                        accentOrangeHover: '#E55A00',
+                        whatsapp: '#25D366',
+                        accent: '#F97316',
                     },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    animation: {
+                        'scan-line': 'scanLine 2.4s ease-in-out infinite',
+                        'flash': 'flashAnim 0.25s ease-out',
+                    },
+                    keyframes: {
+                        scanLine: {
+                            '0%, 100%': { top: '4%', opacity: '0.2' },
+                            '10%': { opacity: '1' },
+                            '50%': { top: '94%', opacity: '1' },
+                            '90%': { opacity: '1' },
+                        },
+                        flashAnim: {
+                            '0%': { opacity: '0.9' },
+                            '100%': { opacity: '0' },
+                        }
                     }
                 }
             }
         }
     </script>
 
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- jsPDF para geração de PDF A4 no navegador -->
+    <!-- jsPDF para geração de PDF A4 de alta qualidade -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        /* Estilos utilitários e refinamentos mobile-first */
         html, body {
             background-color: #0B0F19;
-            color: #F3F4F6;
+            color: #F8FAFC;
+            font-family: 'Inter', system-ui, sans-serif;
             overscroll-behavior-y: none;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
-
-        /* Esconder barra de rolagem horizontal mantendo funcionalidade */
+        /* Oculta barra de rolagem mantendo scroll funcional */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -65,31 +82,11 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        /* Animação do feixe de laser no guia de câmera */
-        @keyframes scanLine {
-            0% { top: 2%; opacity: 0.4; }
-            50% { top: 96%; opacity: 1; }
-            100% { top: 2%; opacity: 0.4; }
-        }
-        .animate-scan-line {
-            animation: scanLine 2.8s ease-in-out infinite;
-        }
-
-        /* Flash de captura */
-        @keyframes cameraFlash {
-            0% { opacity: 0.95; }
-            100% { opacity: 0; }
-        }
-        .animate-flash {
-            animation: cameraFlash 0.3s ease-out forwards;
-        }
-
-        /* Estilização customizada dos sliders */
+        /* Sliders estilizados */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
-            background: #1F2937;
+            background: #1E293B;
             height: 6px;
             border-radius: 9999px;
             outline: none;
@@ -105,548 +102,330 @@
             box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
             border: 2px solid #0B0F19;
         }
-        input[type="range"]::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #00FF88;
-            cursor: pointer;
-            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
-            border: 2px solid #0B0F19;
+        /* Safe area para iPhones com notch */
+        .safe-top {
+            padding-top: max(env(safe-area-inset-top), 12px);
+        }
+        .safe-bottom {
+            padding-bottom: max(env(safe-area-inset-bottom), 14px);
         }
     </style>
 </head>
-<body class="h-[100dvh] w-full flex flex-col overflow-hidden bg-bgMain font-sans">
+<body class="h-[100dvh] w-full overflow-hidden flex flex-col bg-bgMain text-white">
 
-    <!-- Notificação / Toast customizado (substitui alert()) -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-        <div class="bg-bgCard/95 backdrop-blur-md border border-neon/40 text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium max-w-[90vw]">
-            <span id="toast-icon" class="text-neon"></span>
-            <span id="toast-message">Mensagem</span>
-        </div>
-    </div>
+    <!-- Efeito de flash ao capturar -->
+    <div id="flash-overlay" class="fixed inset-0 bg-white pointer-events-none opacity-0 z-50"></div>
 
-    <!-- Flash overlay ao tirar foto -->
-    <div id="flash-overlay" class="fixed inset-0 bg-white z-[90] pointer-events-none opacity-0"></div>
+    <!-- Toast de notificações (substitui alert) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
 
-    <!-- Input oculto para galeria / câmera nativa de fallback -->
-    <input type="file" id="file-input" accept="image/*" class="hidden" multiple>
-    <input type="file" id="native-camera-input" accept="image/*" capture="environment" class="hidden">
-
-    <!-- CABEÇALHO SUPERIOR -->
-    <header class="flex items-center justify-between px-4 py-3 bg-bgCard/90 backdrop-blur-md border-b border-gray-800/80 z-30 shrink-0">
+    <!-- ======================== HEADER GLOBAL ======================== -->
+    <header class="safe-top px-4 pb-3 bg-bgMain/95 backdrop-blur-md border-b border-white/10 flex items-center justify-between z-30 shrink-0">
         <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-neon/10 border border-neon/40 flex items-center justify-center shadow-[0_0_15px_rgba(0,255,136,0.15)]">
-                <i data-lucide="scan-line" class="w-5 h-5 text-neon"></i>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon/20 to-accent/20 border border-neon/40 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 011-1h2M20 7V5a1 1 0 00-1-1h-2M4 17v2a1 1 0 001 1h2M20 17v2a1 1 0 01-1 1h-2"/>
+                    <rect x="7" y="6" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                    <line x1="6" y1="12" x2="18" y2="12" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
             <div>
-                <h1 class="text-base font-bold tracking-tight leading-none flex items-center gap-1.5">
+                <h1 class="text-sm sm:text-base font-bold tracking-tight leading-none">
                     DocScan <span class="text-neon">Pro</span>
                 </h1>
-                <p class="text-[11px] text-gray-400 mt-0.5 flex items-center gap-1">
-                    <i data-lucide="shield-check" class="w-3 h-3 text-emerald-400"></i>
-                    100% Local • Privacidade LGPD
-                </p>
+                <p id="header-subtitle" class="text-[11px] text-slate-400 mt-0.5">Scanner em alta qualidade</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2">
-            <!-- Botão Instalar PWA -->
-            <button id="btn-install-pwa" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-semibold text-neon transition-all active:scale-95">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Instalar</span>
+            <!-- Botão Instalar PWA (aparece quando suportado) -->
+            <button id="btn-install-pwa" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent/20 border border-accent/40 text-accent text-xs font-semibold active:scale-95 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                Instalar
             </button>
-            <!-- Botão compacto de ajuda/instalação no mobile -->
-            <button id="btn-install-mobile" class="sm:hidden p-2 rounded-xl bg-gray-800 border border-gray-700 text-neon active:scale-95" title="Instalar App">
-                <i data-lucide="smartphone" class="w-4 h-4"></i>
+
+            <!-- Botão Ir para Editor (se já houver páginas) -->
+            <button id="btn-go-editor" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-bgSurface border border-white/10 text-white text-xs font-semibold active:scale-95 transition">
+                <span id="page-count-badge" class="w-5 h-5 rounded-full bg-neon text-bgMain font-bold text-[11px] flex items-center justify-center">0</span>
+                <span>Páginas</span>
             </button>
-            <!-- Contador de páginas / Ir para Revisão -->
-            <button id="btn-go-review" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neon text-bgMain font-bold text-xs transition-all active:scale-95 shadow-[0_0_15px_rgba(0,255,136,0.3)] disabled:opacity-40 disabled:pointer-events-none" disabled>
-                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-                <span id="page-count-badge">0</span>
+
+            <!-- Botão Voltar para Câmera (quando no Editor) -->
+            <button id="btn-go-camera" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-bgSurface border border-white/10 text-white text-xs font-semibold active:scale-95 transition">
+                <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Câmera
             </button>
         </div>
     </header>
 
-    <!-- ÁREA PRINCIPAL -->
-    <main class="flex-1 relative overflow-hidden flex flex-col">
+    <!-- ======================== TELA 1: CÂMERA ======================== -->
+    <main id="view-camera" class="relative flex-1 flex flex-col overflow-hidden bg-black">
+        <!-- Vídeo ao vivo da câmera -->
+        <div class="relative flex-1 w-full overflow-hidden flex items-center justify-center bg-black">
+            <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
 
-        <!-- ========================================= -->
-        <!-- TELA 1: CÂMERA AO VIVO                    -->
-        <!-- ========================================= -->
-        <section id="view-camera" class="flex-1 relative flex flex-col bg-black overflow-hidden">
-            <!-- Vídeo da câmera -->
-            <video id="camera-video" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover"></video>
-
-            <!-- Guia visual de enquadramento (A4) -->
-            <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-6 sm:p-10 z-10">
-                <div class="relative w-full h-full max-w-[420px] max-h-[82%] border-2 border-dashed border-neon/40 rounded-2xl shadow-[0_0_0_9999px_rgba(11,15,25,0.45)] overflow-hidden">
-                    <!-- Cantos em verde neon -->
-                    <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-neon rounded-tl-xl"></div>
-                    <div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-neon rounded-tr-xl"></div>
-                    <div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-neon rounded-bl-xl"></div>
-                    <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-neon rounded-br-xl"></div>
-                    <!-- Linha animada de escaneamento -->
-                    <div class="absolute left-0 right-0 h-0.5 bg-neon shadow-[0_0_12px_2px_rgba(0,255,136,0.8)] animate-scan-line"></div>
-                    <!-- Dica central -->
-                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-bgMain/80 backdrop-blur-sm text-neon text-[11px] font-medium px-3 py-1 rounded-full whitespace-nowrap border border-neon/30">
-                        Enquadre o documento na moldura
-                    </div>
+            <!-- Fallback caso a câmera não abra -->
+            <div id="camera-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-bgMain/95 z-20">
+                <div class="w-16 h-16 rounded-2xl bg-bgSurface border border-white/10 flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h3l2-2h8l2 2h3a1 1 0 011 1v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8a1 1 0 011-1z"/>
+                        <circle cx="12" cy="13" r="3.5"/>
+                    </svg>
                 </div>
-            </div>
-
-            <!-- Fallback se câmera não estiver disponível ou negada -->
-            <div id="camera-fallback" class="hidden absolute inset-0 z-20 bg-bgMain flex flex-col items-center justify-center p-6 text-center">
-                <div class="w-16 h-16 rounded-2xl bg-bgCard border border-gray-800 flex items-center justify-center mb-4">
-                    <i data-lucide="camera-off" class="w-8 h-8 text-gray-400"></i>
-                </div>
-                <h2 class="text-lg font-bold text-white mb-2">Câmera indisponível</h2>
-                <p id="camera-error-msg" class="text-sm text-gray-400 max-w-xs mb-6">
-                    Permita o acesso à câmera no navegador ou use a câmera nativa / galeria do seu celular.
-                </p>
-                <div class="flex flex-col gap-3 w-full max-w-xs">
-                    <button id="btn-retry-camera" class="w-full py-3 rounded-2xl bg-neon text-bgMain font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <h2 class="text-base font-bold text-white mb-1">Câmera indisponível</h2>
+                <p class="text-xs text-slate-400 max-w-xs mb-5">Permita o acesso à câmera no navegador ou importe uma foto do documento pela galeria.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="btn-retry-camera" class="px-4 py-2.5 rounded-xl bg-neon text-bgMain text-sm font-bold active:scale-95 transition">
                         Tentar novamente
                     </button>
-                    <button id="btn-open-native-cam" class="w-full py-3 rounded-2xl bg-bgCard border border-neon/40 text-neon font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        Usar Câmera Nativa
-                    </button>
-                    <button id="btn-fallback-gallery" class="w-full py-3 rounded-2xl bg-gray-800 text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                        <i data-lucide="image" class="w-4 h-4"></i>
-                        Escolher da Galeria
-                    </button>
+                    <label class="px-4 py-2.5 rounded-xl bg-bgSurface border border-white/15 text-white text-sm font-semibold cursor-pointer active:scale-95 transition">
+                        Abrir Galeria / Câmera
+                        <input id="input-file-fallback" type="file" accept="image/*" capture="environment" multiple class="hidden">
+                    </label>
                 </div>
             </div>
 
-            <!-- Controles flutuantes superiores na câmera -->
-            <div class="relative z-20 flex items-center justify-between px-4 pt-3">
-                <div class="flex items-center gap-2">
-                    <button id="btn-toggle-torch" class="hidden p-2.5 rounded-full bg-bgMain/70 backdrop-blur-md border border-white/10 text-white active:scale-95 transition" title="Flash / Lanterna">
-                        <i data-lucide="zap-off" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                <div id="camera-res-badge" class="px-2.5 py-1 rounded-full bg-bgMain/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-gray-300">
-                    HD Ready
-                </div>
-                <button id="btn-switch-camera" class="p-2.5 rounded-full bg-bgMain/70 backdrop-blur-md border border-white/10 text-white active:scale-95 transition" title="Trocar câmera">
-                    <i data-lucide="switch-camera" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Barra inferior de captura -->
-            <div class="mt-auto relative z-20 pb-6 pt-4 px-6 bg-gradient-to-t from-bgMain via-bgMain/80 to-transparent flex items-center justify-between">
-                <!-- Importar da Galeria -->
-                <button id="btn-gallery" class="flex flex-col items-center gap-1.5 text-gray-300 hover:text-white active:scale-95 transition p-2">
-                    <div class="w-12 h-12 rounded-2xl bg-bgCard/90 border border-gray-700 flex items-center justify-center">
-                        <i data-lucide="image-plus" class="w-6 h-6 text-neon"></i>
-                    </div>
-                    <span class="text-[11px] font-medium">Galeria</span>
-                </button>
-
-                <!-- Botão Principal de Captura -->
-                <button id="btn-capture" class="relative w-20 h-20 rounded-full border-4 border-neon p-1.5 active:scale-90 transition-transform shadow-[0_0_25px_rgba(0,255,136,0.35)]" title="Capturar documento">
-                    <div class="w-full h-full rounded-full bg-white hover:bg-gray-100 transition flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full border-2 border-bgMain/10"></div>
-                    </div>
-                </button>
-
-                <!-- Miniatura da última página / Abrir revisão -->
-                <button id="btn-thumb-review" class="flex flex-col items-center gap-1.5 text-gray-300 hover:text-white active:scale-95 transition p-2">
-                    <div class="relative w-12 h-12 rounded-2xl bg-bgCard/90 border border-gray-700 flex items-center justify-center overflow-hidden">
-                        <img id="last-thumb-img" src="" alt="" class="hidden w-full h-full object-cover">
-                        <i id="last-thumb-icon" data-lucide="file-text" class="w-6 h-6 text-gray-500"></i>
-                        <span id="last-thumb-count" class="hidden absolute -top-1 -right-1 bg-neon text-bgMain text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-bgMain">0</span>
-                    </div>
-                    <span class="text-[11px] font-medium">Páginas</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- ========================================= -->
-        <!-- TELA 2: EDITOR / REVISÃO DE PÁGINAS       -->
-        <!-- ========================================= -->
-        <section id="view-editor" class="hidden flex-1 flex flex-col bg-bgMain overflow-hidden">
-            <!-- Barra superior do editor (Ações da página atual) -->
-            <div class="flex items-center justify-between px-3 py-2 bg-bgCard border-b border-gray-800/80 shrink-0">
-                <button id="btn-back-camera" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-800 text-white text-xs font-semibold active:scale-95 transition">
-                    <i data-lucide="plus" class="w-4 h-4 text-neon"></i>
-                    Nova foto
-                </button>
-
-                <div class="flex items-center gap-1">
-                    <button id="btn-rotate-left" class="p-2 rounded-xl hover:bg-gray-800 text-gray-300 active:scale-95" title="Girar 90° esquerda">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    </button>
-                    <button id="btn-rotate-right" class="p-2 rounded-xl hover:bg-gray-800 text-gray-300 active:scale-95" title="Girar 90° direita">
-                        <i data-lucide="rotate-cw" class="w-4 h-4"></i>
-                    </button>
-                    <button id="btn-toggle-crop" class="p-2 rounded-xl hover:bg-gray-800 text-gray-300 active:scale-95" title="Recortar margens">
-                        <i data-lucide="crop" class="w-4 h-4"></i>
-                    </button>
-                    <button id="btn-delete-page" class="p-2 rounded-xl hover:bg-red-500/20 text-red-400 active:scale-95" title="Excluir página">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Área central de visualização do documento -->
-            <div class="flex-1 relative flex items-center justify-center p-4 overflow-hidden bg-[#070A12]">
-                <canvas id="preview-canvas" class="max-w-full max-h-full rounded-lg shadow-2xl border border-gray-800 object-contain"></canvas>
-            </div>
-
-            <!-- Painel de controles: Filtros, Sliders ou Recorte -->
-            <div class="bg-bgCard border-t border-gray-800/80 px-4 pt-3 pb-3 shrink-0 space-y-3">
-                <!-- Modo normal: Filtros -->
-                <div id="panel-filters" class="space-y-3">
-                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                        <button data-filter="original" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95">
-                            Original
-                        </button>
-                        <button data-filter="bw" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95">
-                            Documento (P&B)
-                        </button>
-                        <button data-filter="grayscale" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95">
-                            Escala de Cinza
-                        </button>
-                        <button data-filter="enhanced" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95">
-                            Cor Realçada
-                        </button>
-                    </div>
-
-                    <!-- Sliders de Brilho e Contraste -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-gray-400">
-                                <span class="flex items-center gap-1"><i data-lucide="sun" class="w-3 h-3 text-neon"></i> Brilho</span>
-                                <span id="val-brightness" class="font-mono text-white">0</span>
-                            </div>
-                            <input type="range" id="slider-brightness" min="-80" max="80" value="0" class="w-full">
-                        </div>
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-gray-400">
-                                <span class="flex items-center gap-1"><i data-lucide="contrast" class="w-3 h-3 text-neon"></i> Contraste</span>
-                                <span id="val-contrast" class="font-mono text-white">0</span>
-                            </div>
-                            <input type="range" id="slider-contrast" min="-50" max="100" value="0" class="w-full">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modo recorte de margens -->
-                <div id="panel-crop" class="hidden space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-neon flex items-center gap-1.5">
-                            <i data-lucide="crop" class="w-3.5 h-3.5"></i> Ajuste de Margens (%)
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <button id="btn-reset-crop" class="text-[11px] text-gray-400 hover:text-white">Resetar</button>
-                            <button id="btn-done-crop" class="px-2.5 py-1 rounded-lg bg-neon text-bgMain text-xs font-bold">Concluir</button>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-2">
-                        <label class="text-[10px] text-gray-400 flex flex-col gap-1">
-                            Topo: <span id="val-crop-top" class="text-white font-mono">0%</span>
-                            <input type="range" id="slider-crop-top" min="0" max="35" value="0">
-                        </label>
-                        <label class="text-[10px] text-gray-400 flex flex-col gap-1">
-                            Base: <span id="val-crop-bottom" class="text-white font-mono">0%</span>
-                            <input type="range" id="slider-crop-bottom" min="0" max="35" value="0">
-                        </label>
-                        <label class="text-[10px] text-gray-400 flex flex-col gap-1">
-                            Esquerda: <span id="val-crop-left" class="text-white font-mono">0%</span>
-                            <input type="range" id="slider-crop-left" min="0" max="35" value="0">
-                        </label>
-                        <label class="text-[10px] text-gray-400 flex flex-col gap-1">
-                            Direita: <span id="val-crop-right" class="text-white font-mono">0%</span>
-                            <input type="range" id="slider-crop-right" min="0" max="35" value="0">
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Carrossel de miniaturas de múltiplas páginas -->
-                <div class="pt-2 border-t border-gray-800/80">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-medium text-gray-400">Páginas escaneadas</span>
-                        <div class="flex items-center gap-1">
-                            <button id="btn-move-left" class="p-1 rounded bg-gray-800 text-gray-300 disabled:opacity-30" title="Mover página para esquerda">
-                                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button id="btn-move-right" class="p-1 rounded bg-gray-800 text-gray-300 disabled:opacity-30" title="Mover página para direita">
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div id="thumbnails-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
-                <!-- Barra de Exportação em PDF -->
-                <div class="space-y-2 pt-1">
-                    <!-- Nome personalizável do arquivo PDF -->
-                    <div class="flex items-center gap-2 bg-bgMain border border-gray-700 rounded-xl px-3 py-2">
-                        <i data-lucide="file-text" class="w-4 h-4 text-accentOrange shrink-0"></i>
-                        <input
-                            type="text"
-                            id="pdf-filename-input"
-                            class="w-full bg-transparent text-xs text-white font-medium outline-none placeholder-gray-500"
-                            placeholder="Nome do arquivo PDF"
-                            aria-label="Nome do arquivo PDF"
-                        >
-                        <span class="text-[11px] font-mono text-gray-400 shrink-0">.pdf</span>
-                    </div>
-
-                    <!-- Ações Principais em Destaque: Baixar PDF & Compartilhar PDF no WhatsApp -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button id="btn-download-pdf" class="py-3 px-3 rounded-xl bg-accentOrange hover:bg-accentOrangeHover text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition shadow-[0_0_15px_rgba(255,107,0,0.3)]">
-                            <i data-lucide="file-down" class="w-4 h-4 shrink-0"></i>
-                            <span>Baixar PDF</span>
-                        </button>
-                        <button id="btn-share-whatsapp-pdf" class="py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-bgMain text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition shadow-[0_0_15px_rgba(37,211,102,0.3)]">
-                            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
-                            <span>Compartilhar PDF no WhatsApp</span>
-                        </button>
+            <!-- Guia visual de enquadramento (A4) - O RECORTE SEGUE EXATAMENTE ESTA MOLDURA -->
+            <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-5 sm:p-8 z-10">
+                <div id="scan-frame" class="relative w-full h-full max-w-[440px] max-h-[84%] border-2 border-dashed border-neon/50 rounded-2xl shadow-[0_0_0_9999px_rgba(11,15,25,0.60)] overflow-hidden">
+                    <!-- Cantos em verde neon -->
+                    <div class="absolute top-0 left-0 w-9 h-9 border-t-4 border-l-4 border-neon rounded-tl-xl"></div>
+                    <div class="absolute top-0 right-0 w-9 h-9 border-t-4 border-r-4 border-neon rounded-tr-xl"></div>
+                    <div class="absolute bottom-0 left-0 w-9 h-9 border-b-4 border-l-4 border-neon rounded-bl-xl"></div>
+                    <div class="absolute bottom-0 right-0 w-9 h-9 border-b-4 border-r-4 border-neon rounded-br-xl"></div>
+                    <!-- Linha animada de escaneamento -->
+                    <div class="absolute left-0 right-0 h-0.5 bg-neon shadow-[0_0_12px_2px_rgba(0,255,136,0.85)] animate-scan-line"></div>
+                    <!-- Dica central -->
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-bgMain/85 backdrop-blur-sm text-neon text-[11px] font-semibold px-3 py-1 rounded-full whitespace-nowrap border border-neon/35">
+                        Enquadre apenas o documento na moldura
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+
+        <!-- Barra de controles da câmera -->
+        <div class="safe-bottom px-6 pt-4 bg-bgMain border-t border-white/10 flex items-center justify-between gap-4 shrink-0 z-20">
+            <!-- Importar da Galeria -->
+            <label class="flex flex-col items-center gap-1 cursor-pointer group active:scale-95 transition min-w-[64px]">
+                <div class="w-12 h-12 rounded-2xl bg-bgSurface border border-white/10 flex items-center justify-center group-hover:border-neon/50">
+                    <svg class="w-5 h-5 text-slate-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <circle cx="8.5" cy="9.5" r="1.5"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 20"/>
+                    </svg>
+                </div>
+                <span class="text-[11px] text-slate-300 font-medium">Galeria</span>
+                <input id="input-gallery" type="file" accept="image/*" multiple class="hidden">
+            </label>
+
+            <!-- Botão Capturar (disparador) -->
+            <button id="btn-capture" aria-label="Escanear documento" class="relative w-20 h-20 rounded-full bg-white p-1.5 shadow-[0_0_25px_rgba(0,255,136,0.35)] active:scale-90 transition flex items-center justify-center">
+                <span class="w-full h-full rounded-full border-4 border-bgMain bg-neon flex items-center justify-center">
+                    <svg class="w-7 h-7 text-bgMain" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 011-1h2M20 7V5a1 1 0 00-1-1h-2M4 17v2a1 1 0 001 1h2M20 17v2a1 1 0 01-1 1h-2"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </span>
+            </button>
+
+            <!-- Alternar Câmera / Lanterna -->
+            <button id="btn-switch-camera" class="flex flex-col items-center gap-1 active:scale-95 transition min-w-[64px]">
+                <div class="w-12 h-12 rounded-2xl bg-bgSurface border border-white/10 flex items-center justify-center hover:border-neon/50">
+                    <svg class="w-5 h-5 text-slate-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </div>
+                <span class="text-[11px] text-slate-300 font-medium">Virar</span>
+            </button>
+        </div>
     </main>
 
-    <!-- MODAL FALLBACK WHATSAPP (quando navegador não suporta envio direto de PDF) -->
-    <div id="modal-whatsapp-fallback" class="hidden fixed inset-0 z-[85] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-        <div class="bg-bgCard border border-gray-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 flex items-center justify-center mx-auto">
-                <i data-lucide="message-circle" class="w-6 h-6 text-[#25D366]"></i>
+    <!-- ======================== TELA 2: EDITOR E EXPORTAÇÃO PDF ======================== -->
+    <main id="view-editor" class="hidden flex-1 flex-col overflow-hidden bg-bgMain">
+        <!-- Área de preview da página selecionada -->
+        <div class="relative flex-1 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-[#070A12]">
+            <canvas id="preview-canvas" class="max-w-full max-h-full rounded-xl shadow-2xl border border-white/10 bg-white"></canvas>
+
+            <!-- Badge de qualidade / página -->
+            <div class="absolute top-3 left-3 bg-bgMain/85 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-200 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-neon"></span>
+                <span id="active-page-label">Página 1 de 1</span>
             </div>
-            <div>
-                <h3 class="text-base font-bold text-white">PDF baixado!</h3>
-                <p class="text-xs text-gray-400 mt-1 leading-relaxed">
-                    Seu navegador não suporta envio direto de arquivos PDF. Já baixamos o documento em alta qualidade — agora toque abaixo para abrir o WhatsApp e anexar o arquivo <strong id="fallback-pdf-name" class="text-white"></strong>.
-                </p>
-            </div>
-            <div class="flex flex-col gap-2">
-                <a id="link-open-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-bgMain font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Abrir WhatsApp
-                </a>
-                <button id="btn-close-wa-modal" class="w-full py-2.5 rounded-2xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-xs active:scale-95 transition">
-                    Fechar
+
+            <!-- Ações rápidas flutuantes -->
+            <div class="absolute top-3 right-3 flex items-center gap-2">
+                <button id="btn-rotate" title="Girar 90°" class="p-2.5 rounded-xl bg-bgMain/85 backdrop-blur-md border border-white/10 text-white active:scale-95 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9"/>
+                    </svg>
+                </button>
+                <button id="btn-delete-page" title="Excluir página" class="p-2.5 rounded-xl bg-red-500/20 backdrop-blur-md border border-red-500/40 text-red-400 active:scale-95 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
                 </button>
             </div>
         </div>
-    </div>
 
-    <!-- MODAL DE INSTRUÇÕES DE INSTALAÇÃO PWA -->
-    <div id="modal-pwa" class="hidden fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-        <div class="bg-bgCard border border-gray-800 rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-5">
-            <div class="flex items-start justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-neon/10 border border-neon/40 flex items-center justify-center">
-                        <i data-lucide="smartphone" class="w-6 h-6 text-neon"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white">Instalar DocScan Pro</h3>
-                        <p class="text-xs text-gray-400">Use como aplicativo nativo na tela inicial</p>
-                    </div>
-                </div>
-                <button id="btn-close-pwa-modal" class="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+        <!-- Painel de controles inferior -->
+        <div class="safe-bottom bg-bgCard border-t border-white/10 px-4 pt-3 space-y-3 shrink-0 max-h-[54dvh] overflow-y-auto no-scrollbar">
+
+            <!-- Miniaturas de páginas + botão adicionar -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <div id="thumbnails-list" class="flex items-center gap-2"></div>
+                <button id="btn-add-page" class="shrink-0 w-12 h-16 rounded-xl border-2 border-dashed border-neon/50 bg-neon/5 flex flex-col items-center justify-center text-neon active:scale-95 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span class="text-[9px] font-bold mt-0.5">Nova</span>
                 </button>
             </div>
 
-            <div class="space-y-3 text-sm text-gray-300">
-                <div class="p-3.5 rounded-2xl bg-bgMain border border-gray-800">
-                    <p class="font-semibold text-white mb-1 flex items-center gap-2">
-                        <span class="text-neon">●</span> Android (Chrome / Edge)
-                    </p>
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        Toque no menu de <strong>3 pontinhos (⋮)</strong> no canto superior direito e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
-                    </p>
-                </div>
+            <!-- Filtros de escaneamento -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button data-filter="enhanced" class="filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                    ✨ Realçado
+                </button>
+                <button data-filter="bw" class="filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                    📄 P&B Nitidez
+                </button>
+                <button data-filter="grayscale" class="filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                    🌫 Cinza
+                </button>
+                <button data-filter="original" class="filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                    🎨 Original
+                </button>
+            </div>
 
-                <div class="p-3.5 rounded-2xl bg-bgMain border border-gray-800">
-                    <p class="font-semibold text-white mb-1 flex items-center gap-2">
-                        <span class="text-neon">●</span> iPhone / iPad (Safari)
-                    </p>
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        Toque no ícone de <strong>Compartilhar (quadrado com seta para cima)</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.
-                    </p>
+            <!-- Ajustes finos de Brilho, Contraste e Recorte de margem -->
+            <div class="grid grid-cols-3 gap-3 bg-bgMain/60 p-2.5 rounded-xl border border-white/5">
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>Brilho</span>
+                        <span id="val-brightness" class="text-neon font-semibold">0</span>
+                    </div>
+                    <input id="slider-brightness" type="range" min="-50" max="50" value="0" class="w-full">
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>Contraste</span>
+                        <span id="val-contrast" class="text-neon font-semibold">15</span>
+                    </div>
+                    <input id="slider-contrast" type="range" min="-50" max="60" value="15" class="w-full">
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>Recorte</span>
+                        <span id="val-crop" class="text-accent font-semibold">0%</span>
+                    </div>
+                    <input id="slider-crop" type="range" min="0" max="20" value="0" class="w-full">
                 </div>
             </div>
 
-            <button id="btn-trigger-install" class="hidden w-full py-3 rounded-2xl bg-neon text-bgMain font-bold text-sm active:scale-95 transition">
-                Instalar Agora
-            </button>
-            <button id="btn-ok-pwa-modal" class="w-full py-3 rounded-2xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-sm active:scale-95 transition">
-                Entendi
-            </button>
+            <!-- Campo de nome do PDF -->
+            <div class="flex items-center gap-2 bg-bgMain border border-white/10 rounded-xl px-3 py-2 focus-within:border-neon/60 transition">
+                <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+                <input id="input-pdf-name" type="text" placeholder="Nome do arquivo PDF" class="w-full bg-transparent text-xs sm:text-sm text-white outline-none font-medium" />
+                <span class="text-xs font-bold text-slate-400 shrink-0">.pdf</span>
+            </div>
+
+            <!-- BOTÕES PRINCIPAIS: BAIXAR PDF & COMPARTILHAR NO WHATSAPP -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                <button id="btn-download-pdf" class="w-full py-3 px-4 rounded-xl bg-white text-bgMain font-bold text-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition">
+                    <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Baixar PDF</span>
+                </button>
+
+                <button id="btn-share-whatsapp" class="w-full py-3 px-4 rounded-xl bg-whatsapp text-[#052E16] font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(37,211,102,0.35)] active:scale-[0.98] transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+                    </svg>
+                    <span>Compartilhar PDF no WhatsApp</span>
+                </button>
+            </div>
         </div>
+    </main>
+
+    <!-- Canvas oculto para processamento de alta resolução -->
+    <canvas id="work-canvas" class="hidden"></canvas>
+
+    <!-- Modal de carregamento durante geração do PDF -->
+    <div id="loading-modal" class="hidden fixed inset-0 bg-bgMain/85 backdrop-blur-sm z-[90] flex flex-col items-center justify-center p-6">
+        <div class="w-12 h-12 rounded-full border-4 border-neon/20 border-t-neon animate-spin mb-4"></div>
+        <p id="loading-text" class="text-sm font-bold text-white">Gerando PDF em alta qualidade...</p>
     </div>
 
     <script>
-        // ============================================================
-        // 1. REGISTRO DINÂMICO DE MANIFESTO PWA (via Blob URI)
-        // ============================================================
-        (function setupPWAManifest() {
-            const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='108' fill='#0B0F19'/><path d='M128 176v-48h64M320 128h64v48M128 336v48h64M320 384h64v-48' stroke='#00FF88' stroke-width='26' stroke-linecap='round' stroke-linejoin='round' fill='none'/><rect x='168' y='168' width='176' height='176' rx='18' fill='#111827' stroke='#00FF88' stroke-width='14'/><line x1='138' y1='256' x2='374' y2='256' stroke='#00FF88' stroke-width='16' stroke-linecap='round'/></svg>`;
-            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-
-            const manifest = {
-                name: 'DocScan Pro - Scanner de Documentos',
-                short_name: 'DocScan Pro',
-                description: 'Escaneie documentos em alta qualidade direto do navegador com exportação para PDF.',
-                start_url: window.location.href,
-                display: 'standalone',
-                background_color: '#0B0F19',
-                theme_color: '#0B0F19',
-                orientation: 'portrait',
-                icons: [
-                    { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-                    { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-                ]
-            };
-
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = URL.createObjectURL(blob);
-            document.head.appendChild(manifestLink);
-
-            // Registro de Service Worker inline para suporte PWA / cache básico
-            if ('serviceWorker' in navigator) {
-                const swCode = `
-                    const CACHE_NAME = 'docscan-pro-v2';
-                    self.addEventListener('install', (event) => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (event) => {
-                        event.waitUntil(self.clients.claim());
-                    });
-                    self.addEventListener('fetch', (event) => {
-                        if (event.request.method !== 'GET') return;
-                        event.respondWith(
-                            fetch(event.request).catch(() => caches.match(event.request))
-                        );
-                    });
-                `;
-                try {
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                } catch (e) {
-                    // Ignora caso o ambiente bloqueie SW via Blob URL
-                }
-            }
-        })();
-
-        // ============================================================
-        // 2. ESTADO GLOBAL DA APLICAÇÃO
-        // ============================================================
+        /* ============================================================
+           1. ESTADO GLOBAL E ELEMENTOS DO DOM
+           ============================================================ */
         const state = {
-            pages: [], // { id, originalDataUrl, filter, brightness, contrast, rotation, crop: {top, bottom, left, right}, thumbUrl }
-            activeIndex: -1,
             stream: null,
             facingMode: 'environment',
-            torchOn: false,
+            pages: [], // Array de { id, originalDataUrl, filter, brightness, contrast, crop, rotation }
+            activeIndex: 0,
             deferredPrompt: null,
-            toastTimer: null
         };
 
-        // ============================================================
-        // 3. REFERÊNCIAS DO DOM
-        // ============================================================
         const el = {
-            video: document.getElementById('camera-video'),
-            cameraFallback: document.getElementById('camera-fallback'),
-            cameraErrorMsg: document.getElementById('camera-error-msg'),
-            cameraResBadge: document.getElementById('camera-res-badge'),
-            flashOverlay: document.getElementById('flash-overlay'),
-            fileInput: document.getElementById('file-input'),
-            nativeCameraInput: document.getElementById('native-camera-input'),
-
             viewCamera: document.getElementById('view-camera'),
             viewEditor: document.getElementById('view-editor'),
-
-            btnToggleTorch: document.getElementById('btn-toggle-torch'),
-            btnSwitchCamera: document.getElementById('btn-switch-camera'),
-            btnCapture: document.getElementById('btn-capture'),
-            btnGallery: document.getElementById('btn-gallery'),
-            btnThumbReview: document.getElementById('btn-thumb-review'),
-            btnGoReview: document.getElementById('btn-go-review'),
-            pageCountBadge: document.getElementById('page-count-badge'),
-            lastThumbImg: document.getElementById('last-thumb-img'),
-            lastThumbIcon: document.getElementById('last-thumb-icon'),
-            lastThumbCount: document.getElementById('last-thumb-count'),
-
-            btnRetryCamera: document.getElementById('btn-retry-camera'),
-            btnOpenNativeCam: document.getElementById('btn-open-native-cam'),
-            btnFallbackGallery: document.getElementById('btn-fallback-gallery'),
-
+            video: document.getElementById('camera-video'),
+            scanFrame: document.getElementById('scan-frame'),
+            cameraFallback: document.getElementById('camera-fallback'),
+            flashOverlay: document.getElementById('flash-overlay'),
             previewCanvas: document.getElementById('preview-canvas'),
-            btnBackCamera: document.getElementById('btn-back-camera'),
-            btnRotateLeft: document.getElementById('btn-rotate-left'),
-            btnRotateRight: document.getElementById('btn-rotate-right'),
-            btnToggleCrop: document.getElementById('btn-toggle-crop'),
-            btnDeletePage: document.getElementById('btn-delete-page'),
-
-            panelFilters: document.getElementById('panel-filters'),
-            panelCrop: document.getElementById('panel-crop'),
-            filterBtns: document.querySelectorAll('.filter-btn'),
+            workCanvas: document.getElementById('work-canvas'),
+            thumbnailsList: document.getElementById('thumbnails-list'),
+            activePageLabel: document.getElementById('active-page-label'),
+            pageCountBadge: document.getElementById('page-count-badge'),
+            btnGoEditor: document.getElementById('btn-go-editor'),
+            btnGoCamera: document.getElementById('btn-go-camera'),
+            btnInstallPwa: document.getElementById('btn-install-pwa'),
+            headerSubtitle: document.getElementById('header-subtitle'),
             sliderBrightness: document.getElementById('slider-brightness'),
             sliderContrast: document.getElementById('slider-contrast'),
+            sliderCrop: document.getElementById('slider-crop'),
             valBrightness: document.getElementById('val-brightness'),
             valContrast: document.getElementById('val-contrast'),
-
-            sliderCropTop: document.getElementById('slider-crop-top'),
-            sliderCropBottom: document.getElementById('slider-crop-bottom'),
-            sliderCropLeft: document.getElementById('slider-crop-left'),
-            sliderCropRight: document.getElementById('slider-crop-right'),
-            valCropTop: document.getElementById('val-crop-top'),
-            valCropBottom: document.getElementById('val-crop-bottom'),
-            valCropLeft: document.getElementById('val-crop-left'),
-            valCropRight: document.getElementById('val-crop-right'),
-            btnResetCrop: document.getElementById('btn-reset-crop'),
-            btnDoneCrop: document.getElementById('btn-done-crop'),
-
-            thumbnailsStrip: document.getElementById('thumbnails-strip'),
-            btnMoveLeft: document.getElementById('btn-move-left'),
-            btnMoveRight: document.getElementById('btn-move-right'),
-
-            pdfFilenameInput: document.getElementById('pdf-filename-input'),
-            btnDownloadPdf: document.getElementById('btn-download-pdf'),
-            btnShareWhatsappPdf: document.getElementById('btn-share-whatsapp-pdf'),
-
-            modalWhatsappFallback: document.getElementById('modal-whatsapp-fallback'),
-            fallbackPdfName: document.getElementById('fallback-pdf-name'),
-            linkOpenWhatsapp: document.getElementById('link-open-whatsapp'),
-            btnCloseWaModal: document.getElementById('btn-close-wa-modal'),
-
-            btnInstallPwa: document.getElementById('btn-install-pwa'),
-            btnInstallMobile: document.getElementById('btn-install-mobile'),
-            modalPwa: document.getElementById('modal-pwa'),
-            btnClosePwaModal: document.getElementById('btn-close-pwa-modal'),
-            btnOkPwaModal: document.getElementById('btn-ok-pwa-modal'),
-            btnTriggerInstall: document.getElementById('btn-trigger-install'),
-
-            toast: document.getElementById('toast'),
-            toastMsg: document.getElementById('toast-message'),
-            toastIcon: document.getElementById('toast-icon')
+            valCrop: document.getElementById('val-crop'),
+            inputPdfName: document.getElementById('input-pdf-name'),
+            loadingModal: document.getElementById('loading-modal'),
+            loadingText: document.getElementById('loading-text'),
+            toastContainer: document.getElementById('toast-container'),
         };
 
-        // ============================================================
-        // 4. UTILITÁRIOS (TOAST & FLASH)
-        // ============================================================
+        // Preenche nome padrão do PDF com a data de hoje
+        const today = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        el.inputPdfName.value = `documento-scan-${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+        /* ============================================================
+           2. UTILITÁRIOS (TOAST, FLASH, LOADING)
+           ============================================================ */
         function showToast(message, type = 'success') {
-            clearTimeout(state.toastTimer);
-            el.toastMsg.textContent = message;
-            const iconName = type === 'error' ? 'alert-circle' : (type === 'info' ? 'info' : 'check-circle-2');
-            el.toastIcon.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 ${type === 'error' ? 'text-red-400' : 'text-neon'}"></i>`;
-            lucide.createIcons();
-
-            el.toast.classList.remove('opacity-0', '-translate-y-2');
-            el.toast.classList.add('opacity-100', 'translate-y-0');
-
-            state.toastTimer = setTimeout(() => {
-                el.toast.classList.add('opacity-0', '-translate-y-2');
-                el.toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2600);
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-bgCard border-neon/50 text-neon',
+                error: 'bg-red-950/95 border-red-500/50 text-red-200',
+                info: 'bg-bgCard border-accent/50 text-white'
+            };
+            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md text-center transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            el.toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
         }
 
         function triggerFlash() {
@@ -655,91 +434,103 @@
             el.flashOverlay.classList.add('animate-flash');
         }
 
-        // ============================================================
-        // 5. GERENCIAMENTO DA CÂMERA AO VIVO
-        // ============================================================
+        function setLoading(show, text = 'Processando...') {
+            el.loadingText.textContent = text;
+            el.loadingModal.classList.toggle('hidden', !show);
+        }
+
+        /* ============================================================
+           3. PWA MANIFEST E SERVICE WORKER INLINE (SINGLE-FILE)
+           ============================================================ */
+        function initPWA() {
+            try {
+                const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0F19'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%2300FF88' stroke-width='10' stroke-dasharray='26 16'/%3E%3Crect x='58' y='54' width='76' height='84' rx='8' fill='%231E293B' stroke='%23FFFFFF' stroke-width='6'/%3E%3Cline x1='46' y1='96' x2='146' y2='96' stroke='%2300FF88' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E";
+                const manifest = {
+                    name: 'DocScan Pro',
+                    short_name: 'DocScan Pro',
+                    description: 'Scanner de documentos em alta qualidade com exportação PDF e WhatsApp.',
+                    start_url: './',
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#0B0F19',
+                    theme_color: '#0B0F19',
+                    icons: [
+                        { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
+
+                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'docscan-pro-v1';
+                        self.addEventListener('install', e => self.skipWaiting());
+                        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                        self.addEventListener('fetch', e => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA init warning:', err);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            state.deferredPrompt = e;
+            el.btnInstallPwa.classList.remove('hidden');
+            el.btnInstallPwa.classList.add('flex');
+        });
+
+        el.btnInstallPwa.addEventListener('click', async () => {
+            if (!state.deferredPrompt) return;
+            state.deferredPrompt.prompt();
+            const { outcome } = await state.deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                el.btnInstallPwa.classList.add('hidden');
+                showToast('App instalado com sucesso!');
+            }
+            state.deferredPrompt = null;
+        });
+
+        /* ============================================================
+           4. CÂMERA E CAPTURA COM RECORTE AUTOMÁTICO DA MOLDURA
+           ============================================================ */
         async function startCamera() {
             stopCamera();
             el.cameraFallback.classList.add('hidden');
-            state.torchOn = false;
-            updateTorchUI();
-
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showCameraFallback('Seu navegador não suporta acesso direto à câmera. Use a câmera nativa ou galeria.');
-                return;
-            }
-
             try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('Navegador sem suporte a getUserMedia');
+                }
                 const constraints = {
+                    audio: false,
                     video: {
                         facingMode: { ideal: state.facingMode },
-                        width: { ideal: 3840 },
-                        height: { ideal: 2160 }
-                    },
-                    audio: false
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    }
                 };
-
                 const stream = await navigator.mediaDevices.getUserMedia(constraints);
                 state.stream = stream;
                 el.video.srcObject = stream;
-
-                el.video.onloadedmetadata = () => {
-                    el.cameraResBadge.textContent = `${el.video.videoWidth}×${el.video.videoHeight}`;
-                };
-
-                // Verifica suporte a lanterna / flash
-                const track = stream.getVideoTracks()[0];
-                const capabilities = track.getCapabilities ? track.getCapabilities() : {};
-                if (capabilities.torch) {
-                    el.btnToggleTorch.classList.remove('hidden');
-                } else {
-                    el.btnToggleTorch.classList.add('hidden');
-                }
+                await el.video.play();
             } catch (err) {
-                console.warn('Erro ao iniciar câmera:', err);
-                showCameraFallback('Não foi possível acessar a câmera. Verifique as permissões do navegador.');
+                console.error('Erro ao abrir câmera:', err);
+                el.cameraFallback.classList.remove('hidden');
             }
         }
 
         function stopCamera() {
             if (state.stream) {
-                state.stream.getTracks().forEach(track => track.stop());
+                state.stream.getTracks().forEach(t => t.stop());
                 state.stream = null;
             }
-        }
-
-        function showCameraFallback(msg) {
-            el.cameraErrorMsg.textContent = msg;
-            el.cameraFallback.classList.remove('hidden');
-        }
-
-        async function toggleTorch() {
-            if (!state.stream) return;
-            const track = state.stream.getVideoTracks()[0];
-            if (!track || !track.applyConstraints) return;
-
-            try {
-                state.torchOn = !state.torchOn;
-                await track.applyConstraints({ advanced: [{ torch: state.torchOn }] });
-                updateTorchUI();
-            } catch (err) {
-                showToast('Flash não suportado neste modo', 'error');
-                state.torchOn = false;
-                updateTorchUI();
-            }
-        }
-
-        function updateTorchUI() {
-            if (state.torchOn) {
-                el.btnToggleTorch.classList.add('bg-neon', 'text-bgMain');
-                el.btnToggleTorch.classList.remove('bg-bgMain/70', 'text-white');
-                el.btnToggleTorch.innerHTML = `<i data-lucide="zap" class="w-5 h-5"></i>`;
-            } else {
-                el.btnToggleTorch.classList.remove('bg-neon', 'text-bgMain');
-                el.btnToggleTorch.classList.add('bg-bgMain/70', 'text-white');
-                el.btnToggleTorch.innerHTML = `<i data-lucide="zap-off" class="w-5 h-5"></i>`;
-            }
-            lucide.createIcons();
         }
 
         function captureFromVideo() {
@@ -750,36 +541,107 @@
 
             triggerFlash();
 
+            const video = el.video;
+            const frame = el.scanFrame;
+
+            const vw = video.videoWidth;
+            const vh = video.videoHeight;
+
+            // Calcula o recorte exato correspondente ao vídeo exibido com object-cover
+            const vRect = video.getBoundingClientRect();
+            const fRect = frame.getBoundingClientRect();
+
+            const videoAspect = vw / vh;
+            const viewAspect = vRect.width / vRect.height;
+
+            let renderW, renderH, offsetX, offsetY;
+            if (videoAspect > viewAspect) {
+                renderH = vRect.height;
+                renderW = renderH * videoAspect;
+                offsetX = (renderW - vRect.width) / 2;
+                offsetY = 0;
+            } else {
+                renderW = vRect.width;
+                renderH = renderW / videoAspect;
+                offsetX = 0;
+                offsetY = (renderH - vRect.height) / 2;
+            }
+
+            const scaleX = vw / renderW;
+            const scaleY = vh / renderH;
+
+            // Área em pixels da moldura verde dentro do vídeo original
+            let sx = Math.round(((fRect.left - vRect.left) + offsetX) * scaleX);
+            let sy = Math.round(((fRect.top - vRect.top) + offsetY) * scaleY);
+            let sw = Math.round(fRect.width * scaleX);
+            let sh = Math.round(fRect.height * scaleY);
+
+            // Garante que o recorte fique dentro dos limites da imagem
+            sx = Math.max(0, Math.min(vw - 10, sx));
+            sy = Math.max(0, Math.min(vh - 10, sy));
+            sw = Math.max(10, Math.min(vw - sx, sw));
+            sh = Math.max(10, Math.min(vh - sy, sh));
+
             const canvas = document.createElement('canvas');
-            canvas.width = el.video.videoWidth;
-            canvas.height = el.video.videoHeight;
+            canvas.width = sw;
+            canvas.height = sh;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(el.video, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
 
             const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
             addPage(dataUrl);
-            showToast('Página capturada!');
+            showToast('Documento enquadrado e capturado!');
         }
 
-        // ============================================================
-        // 6. GERENCIAMENTO DE PÁGINAS & PROCESSAMENTO DE IMAGEM
-        // ============================================================
-        function addPage(dataUrl) {
-            const newPage = {
+        function handleFilesSelected(fileList) {
+            const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+            setLoading(true, 'Importando imagem...');
+            let loaded = 0;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    addPage(e.target.result, false);
+                    loaded++;
+                    if (loaded === files.length) {
+                        setLoading(false);
+                        openEditorView();
+                        showToast(`${files.length} página(s) adicionada(s)!`);
+                    }
+                };
+                reader.onerror = () => {
+                    loaded++;
+                    if (loaded === files.length) setLoading(false);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* ============================================================
+           5. GERENCIAMENTO DE PÁGINAS E FILTROS
+           ============================================================ */
+        function addPage(dataUrl, autoOpenEditor = true) {
+            state.pages.push({
                 id: Date.now() + Math.random(),
                 originalDataUrl: dataUrl,
-                filter: 'enhanced', // Padrão já melhora a legibilidade
-                brightness: 5,
-                contrast: 20,
+                filter: 'enhanced',
+                brightness: 0,
+                contrast: 15,
+                crop: 0,
                 rotation: 0,
-                crop: { top: 0, bottom: 0, left: 0, right: 0 },
-                thumbUrl: dataUrl
-            };
-
-            state.pages.push(newPage);
+            });
             state.activeIndex = state.pages.length - 1;
-            updateCountersAndLastThumb();
-            openEditorView();
+            updateHeaderBadges();
+            if (autoOpenEditor) openEditorView();
+        }
+
+        function updateHeaderBadges() {
+            const count = state.pages.length;
+            el.pageCountBadge.textContent = count;
+            if (!el.viewCamera.classList.contains('hidden')) {
+                el.btnGoEditor.classList.toggle('hidden', count === 0);
+                el.btnGoEditor.classList.toggle('flex', count > 0);
+            }
         }
 
         function loadImage(src) {
@@ -791,482 +653,363 @@
             });
         }
 
-        /**
-         * Renderiza a página em um canvas aplicando recorte, rotação, brilho, contraste e filtro
-         * @param {Object} page
-         * @param {HTMLCanvasElement} targetCanvas
-         * @param {number} maxDimension - 0 para resolução total (exportação)
-         */
-        async function renderPageToCanvas(page, targetCanvas, maxDimension = 1600) {
+        // Processa imagem em um canvas (usado tanto no preview quanto na geração do PDF)
+        async function processPageToCanvas(page, targetCanvas, maxDimension = 1800) {
             const img = await loadImage(page.originalDataUrl);
 
-            // Área de recorte (crop) em pixels da imagem original
-            const sx = Math.round(img.width * (page.crop.left / 100));
-            const sy = Math.round(img.height * (page.crop.top / 100));
-            const sw = Math.max(10, Math.round(img.width * (1 - (page.crop.left + page.crop.right) / 100)));
-            const sh = Math.max(10, Math.round(img.height * (1 - (page.crop.top + page.crop.bottom) / 100)));
-
-            // Escala para preview ágil ou 1:1 para exportação
-            let drawW = sw;
-            let drawH = sh;
-            if (maxDimension > 0 && Math.max(drawW, drawH) > maxDimension) {
-                const scale = maxDimension / Math.max(drawW, drawH);
-                drawW = Math.round(drawW * scale);
-                drawH = Math.round(drawH * scale);
-            }
+            // Aplica recorte percentual das margens
+            const cropFrac = (page.crop || 0) / 100;
+            const sx = Math.round(img.width * cropFrac);
+            const sy = Math.round(img.height * cropFrac);
+            const sw = Math.max(20, Math.round(img.width * (1 - cropFrac * 2)));
+            const sh = Math.max(20, Math.round(img.height * (1 - cropFrac * 2)));
 
             const rot = ((page.rotation % 360) + 360) % 360;
-            const swap = rot === 90 || rot === 270;
+            const isRotated90 = rot === 90 || rot === 270;
 
-            targetCanvas.width = swap ? drawH : drawW;
-            targetCanvas.height = swap ? drawW : drawH;
+            let outW = isRotated90 ? sh : sw;
+            let outH = isRotated90 ? sw : sh;
 
-            const ctx = targetCanvas.getContext('2d', { willReadFrequently: true });
+            // Redimensiona mantendo nitidez para caber no limite máximo
+            const scale = Math.min(1, maxDimension / Math.max(outW, outH));
+            outW = Math.round(outW * scale);
+            outH = Math.round(outH * scale);
+
+            targetCanvas.width = outW;
+            targetCanvas.height = outH;
+            const ctx = targetCanvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, outW, outH);
+
             ctx.save();
-            ctx.translate(targetCanvas.width / 2, targetCanvas.height / 2);
+            ctx.translate(outW / 2, outH / 2);
             ctx.rotate((rot * Math.PI) / 180);
+            const drawW = isRotated90 ? outH : outW;
+            const drawH = isRotated90 ? outW : outH;
             ctx.drawImage(img, sx, sy, sw, sh, -drawW / 2, -drawH / 2, drawW, drawH);
             ctx.restore();
 
-            // Processamento de pixels (filtros + brilho + contraste)
-            if (page.filter !== 'original' || page.brightness !== 0 || page.contrast !== 0) {
-                const imageData = ctx.getImageData(0, 0, targetCanvas.width, targetCanvas.height);
-                const data = imageData.data;
+            // Aplica filtros pixel a pixel
+            const imageData = ctx.getImageData(0, 0, outW, outH);
+            const data = imageData.data;
 
-                // Fator de contraste
-                const contrastVal = page.contrast;
-                const factor = (259 * (contrastVal + 255)) / (255 * (259 - contrastVal));
-                const brightnessVal = page.brightness * 1.8;
+            const brightness = page.brightness * 2.1;
+            const contrastFactor = (259 * (page.contrast * 1.8 + 255)) / (255 * (259 - page.contrast * 1.8));
+            const filter = page.filter;
 
-                for (let i = 0; i < data.length; i += 4) {
-                    let r = data[i];
-                    let g = data[i + 1];
-                    let b = data[i + 2];
+            for (let i = 0; i < data.length; i += 4) {
+                let r = data[i];
+                let g = data[i + 1];
+                let b = data[i + 2];
 
-                    // Brilho e contraste base
-                    r = factor * (r - 128) + 128 + brightnessVal;
-                    g = factor * (g - 128) + 128 + brightnessVal;
-                    b = factor * (b - 128) + 128 + brightnessVal;
+                // Brilho e contraste
+                r = contrastFactor * (r - 128) + 128 + brightness;
+                g = contrastFactor * (g - 128) + 128 + brightness;
+                b = contrastFactor * (b - 128) + 128 + brightness;
 
-                    if (page.filter === 'grayscale') {
-                        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-                        r = g = b = gray;
-                    } else if (page.filter === 'bw') {
-                        // Alto contraste para textos e contratos
-                        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-                        const bw = gray > 142 ? 255 : (gray < 108 ? 0 : (gray - 108) * 7.5);
-                        r = g = b = bw;
-                    } else if (page.filter === 'enhanced') {
-                        // Realce suave de cores e nitidez para documentos coloridos
-                        const avg = (r + g + b) / 3;
-                        r = r + (r - avg) * 0.22;
-                        g = g + (g - avg) * 0.22;
-                        b = b + (b - avg) * 0.22;
-                        // Clareia levemente o fundo (papel branco)
-                        if (avg > 195) {
-                            r += 18; g += 18; b += 18;
-                        }
+                if (filter === 'grayscale') {
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    r = g = b = lum;
+                } else if (filter === 'bw') {
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const val = lum > 142 ? 255 : (lum < 95 ? 0 : (lum - 95) * (255 / 47));
+                    r = g = b = val;
+                } else if (filter === 'enhanced') {
+                    // Realça contraste de fundo branco e saturação leve do texto
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    if (lum > 185) {
+                        r = r * 0.4 + 255 * 0.6;
+                        g = g * 0.4 + 255 * 0.6;
+                        b = b * 0.4 + 255 * 0.6;
+                    } else {
+                        r = r * 1.06 - 10;
+                        g = g * 1.06 - 10;
+                        b = b * 1.06 - 10;
                     }
-
-                    data[i] = Math.min(255, Math.max(0, r));
-                    data[i + 1] = Math.min(255, Math.max(0, g));
-                    data[i + 2] = Math.min(255, Math.max(0, b));
                 }
 
-                ctx.putImageData(imageData, 0, 0);
+                data[i] = Math.max(0, Math.min(255, r));
+                data[i + 1] = Math.max(0, Math.min(255, g));
+                data[i + 2] = Math.max(0, Math.min(255, b));
             }
+            ctx.putImageData(imageData, 0, 0);
+            return targetCanvas;
         }
 
-        async function refreshActivePreview() {
+        async function renderActivePage() {
             const page = state.pages[state.activeIndex];
             if (!page) return;
 
-            syncControlsToPage(page);
-            await renderPageToCanvas(page, el.previewCanvas, 1280);
+            el.activePageLabel.textContent = `Página ${state.activeIndex + 1} de ${state.pages.length}`;
+            el.sliderBrightness.value = page.brightness;
+            el.sliderContrast.value = page.contrast;
+            el.sliderCrop.value = page.crop;
+            el.valBrightness.textContent = page.brightness;
+            el.valContrast.textContent = page.contrast;
+            el.valCrop.textContent = `${page.crop}%`;
 
-            // Atualiza miniatura em memória
-            const thumbCanvas = document.createElement('canvas');
-            const scale = 120 / Math.max(el.previewCanvas.width, el.previewCanvas.height);
-            thumbCanvas.width = Math.max(1, Math.round(el.previewCanvas.width * scale));
-            thumbCanvas.height = Math.max(1, Math.round(el.previewCanvas.height * scale));
-            thumbCanvas.getContext('2d').drawImage(el.previewCanvas, 0, 0, thumbCanvas.width, thumbCanvas.height);
-            page.thumbUrl = thumbCanvas.toDataURL('image/jpeg', 0.7);
-
-            renderThumbnailsStrip();
-            updateCountersAndLastThumb();
-        }
-
-        function syncControlsToPage(page) {
-            el.filterBtns.forEach(btn => {
+            // Destaca botão de filtro ativo
+            document.querySelectorAll('.filter-btn').forEach(btn => {
                 const isActive = btn.dataset.filter === page.filter;
-                if (isActive) {
-                    btn.className = 'filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-neon bg-neon/15 text-neon transition active:scale-95';
-                } else {
-                    btn.className = 'filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-700 bg-gray-800/70 text-gray-300 hover:bg-gray-800 transition active:scale-95';
-                }
+                btn.className = `filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    isActive
+                        ? 'bg-neon/20 border-neon text-neon'
+                        : 'bg-bgSurface border-white/10 text-slate-300'
+                }`;
             });
 
-            el.sliderBrightness.value = page.brightness;
-            el.valBrightness.textContent = page.brightness;
-            el.sliderContrast.value = page.contrast;
-            el.valContrast.textContent = page.contrast;
-
-            el.sliderCropTop.value = page.crop.top;
-            el.valCropTop.textContent = page.crop.top + '%';
-            el.sliderCropBottom.value = page.crop.bottom;
-            el.valCropBottom.textContent = page.crop.bottom + '%';
-            el.sliderCropLeft.value = page.crop.left;
-            el.valCropLeft.textContent = page.crop.left + '%';
-            el.sliderCropRight.value = page.crop.right;
-            el.valCropRight.textContent = page.crop.right + '%';
-
-            el.btnMoveLeft.disabled = state.activeIndex <= 0;
-            el.btnMoveRight.disabled = state.activeIndex >= state.pages.length - 1;
+            await processPageToCanvas(page, el.previewCanvas, 1100);
+            renderThumbnails();
         }
 
-        function renderThumbnailsStrip() {
-            el.thumbnailsStrip.innerHTML = '';
+        function renderThumbnails() {
+            el.thumbnailsList.innerHTML = '';
             state.pages.forEach((p, idx) => {
                 const isActive = idx === state.activeIndex;
                 const btn = document.createElement('button');
-                btn.className = `relative shrink-0 w-12 h-16 rounded-lg overflow-hidden border-2 transition ${
-                    isActive ? 'border-neon shadow-[0_0_10px_rgba(0,255,136,0.45)]' : 'border-gray-700 opacity-70 hover:opacity-100'
+                btn.className = `relative shrink-0 w-12 h-16 rounded-xl overflow-hidden border-2 transition ${
+                    isActive ? 'border-neon scale-105 shadow-[0_0_10px_rgba(0,255,136,0.4)]' : 'border-white/15 opacity-70'
                 }`;
                 btn.innerHTML = `
-                    <img src="${p.thumbUrl}" alt="Página ${idx + 1}" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] font-bold text-center text-white leading-tight py-0.5">${idx + 1}</span>
+                    <img src="${p.originalDataUrl}" class="w-full h-full object-cover" alt="Página ${idx + 1}" />
+                    <span class="absolute bottom-0.5 right-0.5 bg-bgMain/90 text-[9px] font-bold px-1 rounded text-white">${idx + 1}</span>
                 `;
-                btn.onclick = () => {
+                btn.addEventListener('click', () => {
                     state.activeIndex = idx;
-                    refreshActivePreview();
-                };
-                el.thumbnailsStrip.appendChild(btn);
+                    renderActivePage();
+                });
+                el.thumbnailsList.appendChild(btn);
             });
         }
 
-        function updateCountersAndLastThumb() {
-            const count = state.pages.length;
-            el.pageCountBadge.textContent = count;
-            el.btnGoReview.disabled = count === 0;
-
-            if (count > 0) {
-                el.lastThumbImg.src = state.pages[count - 1].thumbUrl;
-                el.lastThumbImg.classList.remove('hidden');
-                el.lastThumbIcon.classList.add('hidden');
-                el.lastThumbCount.textContent = count;
-                el.lastThumbCount.classList.remove('hidden');
-            } else {
-                el.lastThumbImg.classList.add('hidden');
-                el.lastThumbIcon.classList.remove('hidden');
-                el.lastThumbCount.classList.add('hidden');
-            }
-        }
-
-        // ============================================================
-        // 7. NAVEGAÇÃO ENTRE TELAS (CÂMERA <-> EDITOR)
-        // ============================================================
-        function openEditorView() {
-            if (state.pages.length === 0) return;
-            stopCamera();
-            el.viewCamera.classList.add('hidden');
-            el.viewEditor.classList.remove('hidden');
-            // Garante que o painel de filtros seja o padrão ao abrir
-            el.panelCrop.classList.add('hidden');
-            el.panelFilters.classList.remove('hidden');
-            el.btnToggleCrop.classList.remove('text-neon', 'bg-neon/10');
-            refreshActivePreview();
-            lucide.createIcons();
-        }
-
-        function openCameraView() {
-            el.viewEditor.classList.add('hidden');
-            el.viewCamera.classList.remove('hidden');
-            startCamera();
-            lucide.createIcons();
-        }
-
-        // ============================================================
-        // 8. EXPORTAÇÃO (PDF A4 & WHATSAPP)
-        // ============================================================
-        function getPdfFileName() {
-            const dateStr = new Date().toISOString().slice(0, 10);
-            const raw = (el.pdfFilenameInput && el.pdfFilenameInput.value ? el.pdfFilenameInput.value : '').trim();
-            const safe = raw.replace(/\.pdf$/i, '').replace(/[<>:"/\\|?*]+/g, '-') || `documento-scan-${dateStr}`;
-            return `${safe}.pdf`;
-        }
-
-        function triggerPdfDownload(blob, fileName) {
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = fileName;
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        /* ============================================================
+           6. GERAÇÃO DE PDF, DOWNLOAD E COMPARTILHAMENTO WHATSAPP
+           ============================================================ */
+        function getCleanPdfFileName() {
+            let name = (el.inputPdfName.value || '').trim();
+            name = name.replace(/[\\/:*?"<>|]+/g, '-').replace(/\.pdf$/i, '');
+            if (!name) name = 'documento-scan';
+            return `${name}.pdf`;
         }
 
         async function generatePdfBlob() {
+            if (!state.pages.length) {
+                throw new Error('Nenhuma página escaneada.');
+            }
             const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            const a4W = 210;
-            const a4H = 297;
-            const margin = 6; // margem limpa
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4',
+                compress: true
+            });
+
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+            const margin = 4; // margem branca fina e elegante
 
             for (let i = 0; i < state.pages.length; i++) {
+                if (i > 0) pdf.addPage('a4', 'portrait');
                 const page = state.pages[i];
-                const canvas = document.createElement('canvas');
-                await renderPageToCanvas(page, canvas, 2200);
-                const imgData = canvas.toDataURL('image/jpeg', 0.92);
+                const canvas = await processPageToCanvas(page, el.workCanvas, 1800);
+                const imgData = canvas.toDataURL('image/jpeg', 0.90);
 
-                const imgRatio = canvas.width / canvas.height;
-                const availW = a4W - margin * 2;
-                const availH = a4H - margin * 2;
+                const availW = pageW - margin * 2;
+                const availH = pageH - margin * 2;
+                const ratio = Math.min(availW / canvas.width, availH / canvas.height);
 
-                let renderW = availW;
-                let renderH = renderW / imgRatio;
-                if (renderH > availH) {
-                    renderH = availH;
-                    renderW = renderH * imgRatio;
-                }
+                const drawW = canvas.width * ratio;
+                const drawH = canvas.height * ratio;
+                const x = (pageW - drawW) / 2;
+                const y = (pageH - drawH) / 2;
 
-                const x = (a4W - renderW) / 2;
-                const y = (a4H - renderH) / 2;
-
-                if (i > 0) pdf.addPage();
-                pdf.addImage(imgData, 'JPEG', x, y, renderW, renderH, undefined, 'FAST');
+                pdf.addImage(imgData, 'JPEG', x, y, drawW, drawH, undefined, 'FAST');
             }
 
             return pdf.output('blob');
         }
 
-        async function exportAllAsPDF() {
-            if (state.pages.length === 0) return;
-            showToast('Gerando PDF A4 em alta qualidade...', 'info');
+        function triggerBlobDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }
 
+        async function handleDownloadPdf() {
+            if (!state.pages.length) {
+                showToast('Escaneie ao menos uma página primeiro.', 'info');
+                return;
+            }
+            setLoading(true, 'Gerando PDF em alta qualidade...');
             try {
+                const fileName = getCleanPdfFileName();
                 const blob = await generatePdfBlob();
-                const fileName = getPdfFileName();
-                triggerPdfDownload(blob, fileName);
+                triggerBlobDownload(blob, fileName);
                 showToast('PDF baixado com sucesso!');
             } catch (err) {
                 console.error(err);
-                showToast('Erro ao gerar o PDF', 'error');
+                showToast('Erro ao gerar o PDF.', 'error');
+            } finally {
+                setLoading(false);
             }
         }
 
-        async function sharePdfToWhatsApp() {
-            if (state.pages.length === 0) return;
-            showToast('Preparando PDF para o WhatsApp...', 'info');
-
+        async function handleShareWhatsApp() {
+            if (!state.pages.length) {
+                showToast('Escaneie ao menos uma página primeiro.', 'info');
+                return;
+            }
+            setLoading(true, 'Preparando PDF para o WhatsApp...');
             try {
+                const fileName = getCleanPdfFileName();
                 const blob = await generatePdfBlob();
-                const fileName = getPdfFileName();
                 const pdfFile = new File([blob], fileName, { type: 'application/pdf' });
-                const shareText = `Documento escaneado em PDF com o DocScan Pro (${state.pages.length} página${state.pages.length > 1 ? 's' : ''}).`;
 
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                setLoading(false);
+
+                // Tenta usar a Web Share API nativa com arquivo PDF anexado
+                if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
                     await navigator.share({
                         files: [pdfFile],
-                        title: 'Documento Escaneado - DocScan Pro',
-                        text: shareText
+                        title: fileName,
+                        text: 'Documento escaneado em PDF via DocScan Pro'
                     });
+                    showToast('PDF enviado para compartilhamento!');
                     return;
                 }
 
-                // Fallback inteligente: baixa o PDF automaticamente e abre modal com link para o WhatsApp
-                triggerPdfDownload(blob, fileName);
-                el.fallbackPdfName.textContent = fileName;
-                el.linkOpenWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(shareText + ' (Arquivo: ' + fileName + ')')}`;
-                el.modalWhatsappFallback.classList.remove('hidden');
-                lucide.createIcons();
+                // Fallback automático caso o navegador não suporte envio direto de PDF
+                triggerBlobDownload(blob, fileName);
+                showToast('PDF baixado! Abrindo WhatsApp para anexar...', 'info');
+                const msg = encodeURIComponent(`Segue o documento escaneado: ${fileName}`);
+                setTimeout(() => {
+                    window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+                }, 700);
             } catch (err) {
-                if (err.name !== 'AbortError') {
-                    console.error(err);
-                    showToast('Não foi possível compartilhar o PDF', 'error');
+                setLoading(false);
+                if (err && err.name === 'AbortError') {
+                    return; // Usuário apenas fechou a folha de compartilhamento
                 }
+                console.error(err);
+                showToast('Não foi possível compartilhar. Use "Baixar PDF".', 'error');
             }
         }
 
-        // ============================================================
-        // 9. EVENT LISTENERS
-        // ============================================================
-        el.btnCapture.addEventListener('click', captureFromVideo);
-        el.btnToggleTorch.addEventListener('click', toggleTorch);
-        el.btnSwitchCamera.addEventListener('click', () => {
+        /* ============================================================
+           7. NAVEGAÇÃO ENTRE TELAS (CÂMERA <-> EDITOR)
+           ============================================================ */
+        function openEditorView() {
+            if (!state.pages.length) return;
+            stopCamera();
+            el.viewCamera.classList.add('hidden');
+            el.viewEditor.classList.remove('hidden');
+            el.viewEditor.classList.add('flex');
+            el.btnGoEditor.classList.add('hidden');
+            el.btnGoEditor.classList.remove('flex');
+            el.btnGoCamera.classList.remove('hidden');
+            el.btnGoCamera.classList.add('flex');
+            el.headerSubtitle.textContent = 'Ajuste e exporte em PDF';
+            renderActivePage();
+        }
+
+        function openCameraView() {
+            el.viewEditor.classList.add('hidden');
+            el.viewEditor.classList.remove('flex');
+            el.viewCamera.classList.remove('hidden');
+            el.btnGoCamera.classList.add('hidden');
+            el.btnGoCamera.classList.remove('flex');
+            el.headerSubtitle.textContent = 'Scanner em alta qualidade';
+            updateHeaderBadges();
+            startCamera();
+        }
+
+        /* ============================================================
+           8. EVENTOS E INICIALIZAÇÃO
+           ============================================================ */
+        document.getElementById('btn-capture').addEventListener('click', captureFromVideo);
+        document.getElementById('btn-switch-camera').addEventListener('click', () => {
             state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment';
             startCamera();
         });
-
-        el.btnGallery.addEventListener('click', () => el.fileInput.click());
-        el.btnFallbackGallery.addEventListener('click', () => el.fileInput.click());
-        el.btnOpenNativeCam.addEventListener('click', () => el.nativeCameraInput.click());
-        el.btnRetryCamera.addEventListener('click', startCamera);
-
-        function handleFileImport(event) {
-            const files = Array.from(event.target.files || []);
-            if (!files.length) return;
-
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    addPage(e.target.result);
-                };
-                reader.readAsDataURL(file);
-            });
-            event.target.value = '';
-        }
-
-        el.fileInput.addEventListener('change', handleFileImport);
-        el.nativeCameraInput.addEventListener('change', handleFileImport);
-
-        el.btnThumbReview.addEventListener('click', () => {
-            if (state.pages.length > 0) openEditorView();
-            else showToast('Tire uma foto ou importe da galeria primeiro', 'info');
+        document.getElementById('btn-retry-camera').addEventListener('click', startCamera);
+        document.getElementById('input-gallery').addEventListener('change', (e) => {
+            handleFilesSelected(e.target.files);
+            e.target.value = '';
         });
-        el.btnGoReview.addEventListener('click', openEditorView);
-        el.btnBackCamera.addEventListener('click', openCameraView);
+        document.getElementById('input-file-fallback').addEventListener('change', (e) => {
+            handleFilesSelected(e.target.files);
+            e.target.value = '';
+        });
 
-        // Filtros
-        el.filterBtns.forEach(btn => {
+        el.btnGoEditor.addEventListener('click', openEditorView);
+        el.btnGoCamera.addEventListener('click', openCameraView);
+        document.getElementById('btn-add-page').addEventListener('click', openCameraView);
+
+        document.getElementById('btn-rotate').addEventListener('click', () => {
+            const page = state.pages[state.activeIndex];
+            if (!page) return;
+            page.rotation = (page.rotation + 90) % 360;
+            renderActivePage();
+        });
+
+        document.getElementById('btn-delete-page').addEventListener('click', () => {
+            if (!state.pages.length) return;
+            state.pages.splice(state.activeIndex, 1);
+            if (!state.pages.length) {
+                openCameraView();
+                showToast('Todas as páginas foram removidas.', 'info');
+                return;
+            }
+            state.activeIndex = Math.max(0, state.activeIndex - 1);
+            updateHeaderBadges();
+            renderActivePage();
+            showToast('Página removida.', 'info');
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const page = state.pages[state.activeIndex];
                 if (!page) return;
                 page.filter = btn.dataset.filter;
-                refreshActivePreview();
+                renderActivePage();
             });
         });
 
-        // Sliders de Brilho & Contraste
         el.sliderBrightness.addEventListener('input', (e) => {
             const page = state.pages[state.activeIndex];
             if (!page) return;
-            page.brightness = parseInt(e.target.value, 10);
+            page.brightness = Number(e.target.value);
             el.valBrightness.textContent = page.brightness;
-            refreshActivePreview();
+            renderActivePage();
         });
 
         el.sliderContrast.addEventListener('input', (e) => {
             const page = state.pages[state.activeIndex];
             if (!page) return;
-            page.contrast = parseInt(e.target.value, 10);
+            page.contrast = Number(e.target.value);
             el.valContrast.textContent = page.contrast;
-            refreshActivePreview();
+            renderActivePage();
         });
 
-        // Rotação
-        el.btnRotateLeft.addEventListener('click', () => {
+        el.sliderCrop.addEventListener('input', (e) => {
             const page = state.pages[state.activeIndex];
             if (!page) return;
-            page.rotation -= 90;
-            refreshActivePreview();
-        });
-        el.btnRotateRight.addEventListener('click', () => {
-            const page = state.pages[state.activeIndex];
-            if (!page) return;
-            page.rotation += 90;
-            refreshActivePreview();
+            page.crop = Number(e.target.value);
+            el.valCrop.textContent = `${page.crop}%`;
+            renderActivePage();
         });
 
-        // Recorte (Crop)
-        el.btnToggleCrop.addEventListener('click', () => {
-            const showingCrop = !el.panelCrop.classList.contains('hidden');
-            el.panelCrop.classList.toggle('hidden', showingCrop);
-            el.panelFilters.classList.toggle('hidden', !showingCrop);
-            el.btnToggleCrop.classList.toggle('text-neon', !showingCrop);
-            el.btnToggleCrop.classList.toggle('bg-neon/10', !showingCrop);
-        });
-        el.btnDoneCrop.addEventListener('click', () => {
-            el.panelCrop.classList.add('hidden');
-            el.panelFilters.classList.remove('hidden');
-            el.btnToggleCrop.classList.remove('text-neon', 'bg-neon/10');
-        });
-        el.btnResetCrop.addEventListener('click', () => {
-            const page = state.pages[state.activeIndex];
-            if (!page) return;
-            page.crop = { top: 0, bottom: 0, left: 0, right: 0 };
-            refreshActivePreview();
-        });
+        document.getElementById('btn-download-pdf').addEventListener('click', handleDownloadPdf);
+        document.getElementById('btn-share-whatsapp').addEventListener('click', handleShareWhatsApp);
 
-        ['top', 'bottom', 'left', 'right'].forEach(side => {
-            const cap = side.charAt(0).toUpperCase() + side.slice(1);
-            el[`sliderCrop${cap}`].addEventListener('input', (e) => {
-                const page = state.pages[state.activeIndex];
-                if (!page) return;
-                page.crop[side] = parseInt(e.target.value, 10);
-                refreshActivePreview();
-            });
-        });
-
-        // Reordenar e Excluir páginas
-        el.btnMoveLeft.addEventListener('click', () => {
-            const i = state.activeIndex;
-            if (i <= 0) return;
-            [state.pages[i - 1], state.pages[i]] = [state.pages[i], state.pages[i - 1]];
-            state.activeIndex = i - 1;
-            refreshActivePreview();
-        });
-        el.btnMoveRight.addEventListener('click', () => {
-            const i = state.activeIndex;
-            if (i >= state.pages.length - 1) return;
-            [state.pages[i], state.pages[i + 1]] = [state.pages[i + 1], state.pages[i]];
-            state.activeIndex = i + 1;
-            refreshActivePreview();
-        });
-        el.btnDeletePage.addEventListener('click', () => {
-            if (state.pages.length === 0) return;
-            state.pages.splice(state.activeIndex, 1);
-            if (state.pages.length === 0) {
-                state.activeIndex = -1;
-                updateCountersAndLastThumb();
-                openCameraView();
-                showToast('Página removida', 'info');
-                return;
-            }
-            state.activeIndex = Math.min(state.activeIndex, state.pages.length - 1);
-            refreshActivePreview();
-            showToast('Página removida', 'info');
-        });
-
-        // Exportação
-        el.btnDownloadPdf.addEventListener('click', exportAllAsPDF);
-        el.btnShareWhatsappPdf.addEventListener('click', sharePdfToWhatsApp);
-        el.btnCloseWaModal.addEventListener('click', () => el.modalWhatsappFallback.classList.add('hidden'));
-
-        // Modal PWA / Instalação
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            state.deferredPrompt = e;
-            el.btnTriggerInstall.classList.remove('hidden');
-        });
-
-        function openPwaModal() {
-            el.modalPwa.classList.remove('hidden');
-        }
-        function closePwaModal() {
-            el.modalPwa.classList.add('hidden');
-        }
-
-        el.btnInstallPwa.addEventListener('click', openPwaModal);
-        el.btnInstallMobile.addEventListener('click', openPwaModal);
-        el.btnClosePwaModal.addEventListener('click', closePwaModal);
-        el.btnOkPwaModal.addEventListener('click', closePwaModal);
-        el.btnTriggerInstall.addEventListener('click', async () => {
-            if (!state.deferredPrompt) return;
-            state.deferredPrompt.prompt();
-            await state.deferredPrompt.userChoice;
-            state.deferredPrompt = null;
-            el.btnTriggerInstall.classList.add('hidden');
-            closePwaModal();
-        });
-
-        // ============================================================
-        // 10. INICIALIZAÇÃO
-        // ============================================================
-        window.addEventListener('load', () => {
-            if (el.pdfFilenameInput && !el.pdfFilenameInput.value) {
-                const dateStr = new Date().toISOString().slice(0, 10);
-                el.pdfFilenameInput.value = `documento-scan-${dateStr}`;
-            }
-            lucide.createIcons();
+        // Inicializa PWA e câmera ao carregar
+        window.addEventListener('DOMContentLoaded', () => {
+            initPWA();
             startCamera();
         });
     </script>
